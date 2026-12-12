@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       package-json-validator:
-        specifier: ^1.0.0
-        version: 1.6.1
+        specifier: ^2.0.0
+        version: 2.0.2
       yargs:
         specifier: ^18.0.0
         version: 18.2.0
@@ -3403,6 +3403,10 @@ packages:
     resolution: {integrity: sha512-IciCE3SY3uE84Ld8WZU23gAPPV9rIYod4F+rc+vJ7h7cwAJt9Vk6TVsK60ry7Uj3SRS3bqRRIGuTp9YVlk6WNA==}
     engines: {node: ^20.17.0 || >=22.9.0}
 
+  npm-package-arg@14.0.0:
+    resolution: {integrity: sha512-69XQh3k+dtGa1p+7RaR57IuG3rCko96xr/nUfN4yDYBXbTYICiWcOpsFKLN2GtGE9cyIljE+f1exnaYt9MvM+Q==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
+
   npm-run-path@3.1.0:
     resolution: {integrity: sha512-Dbl4A/VfiVGLgQv29URL9xshU8XDY1GeLy+fsaZ1AA8JDSfjvr5P5+pzRbWqRSBxk6/DW7MIh8lTM/PaGnP2kg==}
     engines: {node: '>=8'}
@@ -3515,6 +3519,10 @@ packages:
   package-json-validator@1.6.1:
     resolution: {integrity: sha512-eyl3DGFoxdUO0RA1Ym+H11S6P2XWIlA6Sy2PbvslbwFJ14kkz+FgX1Br3MaebrvLY3Q10Iih3PsL3741vsevrA==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
+
+  package-json-validator@2.0.2:
+    resolution: {integrity: sha512-BQJaf3D4gnZ8XZfb5HJTAwU4Atwq+0g/nTTuXp//Y08w9/AWxMfn/l/FH/weNNVH7NKY+zjjVR2RRjlDOKXfjA==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >= 26.0.0}
 
   package-manager-detector@1.9.0:
     resolution: {integrity: sha512-zAMfbta9nPA8AKkA4WdmNAT8R8s6Dk0/xwPsqNnRidMFcLo1YkLuPDTgs2f64XdzS8vbLNnoJ+uUIkgbz7oRHA==}
@@ -3691,6 +3699,10 @@ packages:
   proc-log@6.1.0:
     resolution: {integrity: sha512-iG+GYldRf2BQ0UDUAd6JQ/RwzaQy6mXmsk/IzlYyal4A4SNFw54MeH4/tLkF4I5WoWG9SQwuqWzS99jaFQHBuQ==}
     engines: {node: ^20.17.0 || >=22.9.0}
+
+  proc-log@7.0.0:
+    resolution: {integrity: sha512-FYgfaA69XZ93zaXLoMNQ+ViDXGGBgR8aLh03txzcFhV+9xOXx7+8DLCULrKKpR9+GsH9ZfHm82aSUPpozX0Ztg==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
   protocols@2.0.2:
     resolution: {integrity: sha512-hHVTzba3wboROl0/aWRRG9dMytgH6ow//STBZh43l/wQgmMhYhOFi0EHWAPtoCz9IAUymsyP0TSBHkhgMEGNnQ==}
@@ -3952,6 +3964,9 @@ packages:
   spdx-correct@3.2.0:
     resolution: {integrity: sha512-kN9dJbvnySHULIluDHy32WHRUu3Og7B9sbY7tsFLctQkIqnMh3hErYgdMjTYuqmcXX+lK5T1lnUt3G7zNswmZA==}
 
+  spdx-correct@4.0.0:
+    resolution: {integrity: sha512-uRpysaOg4EbabSjJJ8tCElrrCXqGGrTSr1EBG29EbirKvNeVROOuwu2ZLUR/iQiqHp8uReTWVvKZtGKSdr8Gdw==}
+
   spdx-exceptions@2.5.0:
     resolution: {integrity: sha512-PiU42r+xO4UbUS1buo3LPJkjlO7430Xn5SVAhdpzzsPHsjbYVflnnFdATgabnLude+Cqu25p6N+g2lw/PFsa4w==}
 
@@ -4205,9 +4220,16 @@ packages:
   validate-npm-package-license@3.0.4:
     resolution: {integrity: sha512-DpKm2Ui/xN7/HQKCtpZxoRWBhZ9Z0kqtygG8XCgNQ8ZlDnxuQmWhj566j8fN4Cu3/JmbhsDo7fcAJq4s9h27Ew==}
 
+  validate-npm-package-license@4.0.0:
+    resolution: {integrity: sha512-WG4I6EIV0Ovcergg4Jbw/d9SPm2XI7sQORC87nvuUQEVtqDsTj1SWnAuZ7VOXLO3UMsodaYz/RvfKV39k2Ccmg==}
+
   validate-npm-package-name@7.0.2:
     resolution: {integrity: sha512-hVDIBwsRruT73PbK7uP5ebUt+ezEtCmzZz3F59BSr2F6OVFnJ/6h8liuvdLrQ88Xmnk6/+xGGuq+pG9WwTuy3A==}
     engines: {node: ^20.17.0 || >=22.9.0}
+
+  validate-npm-package-name@8.0.0:
+    resolution: {integrity: sha512-SCv6OOV6Xj2/3cXy3dGmADluJTNcL3o7hZAglNPTe+WYuEuvxgJzxPrSDLZhF+CwyQOubqgecjMmTJGMVLWjYQ==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
   verkit@0.4.1:
     resolution: {integrity: sha512-mMVzj0TXExtVdlDEq+Mzp0eyOuyznNpFobNM3uAqe3HVm/Ps2c+u17BligMkZjZCA6EiXpoon8iRTer3iu40SQ==}
@@ -7674,6 +7696,13 @@ snapshots:
       semver: 7.8.6
       validate-npm-package-name: 7.0.2
 
+  npm-package-arg@14.0.0:
+    dependencies:
+      hosted-git-info: 10.1.1
+      proc-log: 7.0.0
+      semver: 7.8.6
+      validate-npm-package-name: 8.0.0
+
   npm-run-path@3.1.0:
     dependencies:
       path-key: 3.1.1
@@ -7859,6 +7888,13 @@ snapshots:
       validate-npm-package-license: 3.0.4
       validate-npm-package-name: 7.0.2
 
+  package-json-validator@2.0.2:
+    dependencies:
+      npm-package-arg: 14.0.0
+      validate-npm-package-license: 4.0.0
+      validate-npm-package-name: 8.0.0
+      verkit: 0.5.0
+
   package-manager-detector@1.9.0: {}
 
   parent-module@1.0.1:
@@ -8007,6 +8043,8 @@ snapshots:
       tslib: 2.9.1
 
   proc-log@6.1.0: {}
+
+  proc-log@7.0.0: {}
 
   protocols@2.0.2: {}
 
@@ -8292,6 +8330,11 @@ snapshots:
       spdx-expression-parse: 3.0.1
       spdx-license-ids: 3.0.24
 
+  spdx-correct@4.0.0:
+    dependencies:
+      spdx-expression-parse: 5.0.0
+      spdx-license-ids: 3.0.24
+
   spdx-exceptions@2.5.0: {}
 
   spdx-expression-parse@3.0.1:
@@ -8519,7 +8562,14 @@ snapshots:
       spdx-correct: 3.2.0
       spdx-expression-parse: 3.0.1
 
+  validate-npm-package-license@4.0.0:
+    dependencies:
+      spdx-correct: 4.0.0
+      spdx-expression-parse: 3.0.1
+
   validate-npm-package-name@7.0.2: {}
+
+  validate-npm-package-name@8.0.0: {}
 
   verkit@0.4.1: {}
 
