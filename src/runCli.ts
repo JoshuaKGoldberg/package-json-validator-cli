@@ -2,7 +2,7 @@ import * as fsSync from "node:fs";
 import * as fs from "node:fs/promises";
 import { createRequire } from "node:module";
 import { validate } from "package-json-validator";
-import { parseStandardArgv } from "parse-standard-args";
+import { formatIssues, parseStandardArgv } from "parse-standard-args";
 import { z } from "zod";
 
 interface PackageJson {
@@ -36,22 +36,25 @@ const settings = {
 		}),
 	}),
 	/* eslint-enable perfectionist/sort-objects */
-	strict: false,
+	strict: "warn" as const,
 	version: packageJson.version,
 };
 
 export async function runCli(args: string[]) {
 	const parsed = parseStandardArgv(args, settings);
 
-	switch (parsed.type) {
-		case "error":
-			console.error(parsed.text);
-			return 1;
+	if (parsed.type === "help" || parsed.type === "version") {
+		console.log(parsed.text);
+		return 0;
+	}
 
-		case "help":
-		case "version":
-			console.log(parsed.text);
-			return 0;
+	if (parsed.warnings.length) {
+		console.error(formatIssues(parsed.warnings));
+	}
+
+	if (parsed.type === "error") {
+		console.error(parsed.text);
+		return 1;
 	}
 
 	const options = parsed.values;

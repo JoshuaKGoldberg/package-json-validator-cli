@@ -241,21 +241,32 @@ describe(runCli, () => {
 		expect(mockLog).not.toHaveBeenCalled();
 	});
 
-	it("ignores unknown flags and positionals", async () => {
+	it("outputs warnings and still validates when given unknown flags and positionals", async () => {
 		mockExistsSync.mockReturnValueOnce(true);
 		mockReadFile.mockReturnValue(JSON.stringify(contentsValid));
 
-		const actual = await runCli([
-			"--unknown",
-			"value",
-			"-x",
-			"positional.json",
-		]);
+		const actual = await runCli(["positional.json", "--quite", "-x"]);
 
 		expect(actual).toBe(0);
-		expect(mockError).not.toHaveBeenCalled();
+		expect(mockError.mock.calls).toEqual([
+			[
+				"Unexpected argument: positional.json\nUnknown flag: --quite (did you mean --quiet?)\nUnknown flag: -x",
+			],
+		]);
 		expect(mockReadFile).toHaveBeenCalledWith("package.json");
 		expect(mockLog.mock.calls).toEqual([[{ valid: true }]]);
+	});
+
+	it("outputs warnings along with errors when args are invalid", async () => {
+		const actual = await runCli(["--quite", "--filename"]);
+
+		expect(actual).toBe(1);
+		expect(mockError.mock.calls).toEqual([
+			["Unknown flag: --quite (did you mean --quiet?)"],
+			[
+				"--filename requires a value.\nRun 'package-json-validator-cli --help' for usage.",
+			],
+		]);
 	});
 
 	it.each([
