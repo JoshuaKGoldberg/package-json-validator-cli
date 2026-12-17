@@ -29,6 +29,8 @@ npx package-json-validator-cli
 See `package-json-validator-cli --help` for usage:
 
 ```plaintext
+package-json-validator-cli <version>
+
 Usage: package-json-validator-cli [options]
 
 Validate package.json files

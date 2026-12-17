@@ -122,14 +122,20 @@ describe(runCli, () => {
 	});
 
 	it("prints help and returns 0 when --help is provided", async () => {
+		const { version } = (
+			await import("../package.json", { with: { type: "json" } })
+		).default;
+
 		const actual = await runCli(["--help"]);
 
 		expect(actual).toBe(0);
 		expect(mockExistsSync).not.toHaveBeenCalled();
-		expect(mockLog.mock.calls).toMatchInlineSnapshot(`
-			[
-			  [
-			    "Usage: package-json-validator-cli [options]
+		expect(mockLog).toHaveBeenCalledTimes(1);
+		expect(String(mockLog.mock.calls[0][0]).replace(version, "<version>"))
+			.toMatchInlineSnapshot(`
+			"package-json-validator-cli <version>
+
+			Usage: package-json-validator-cli [options]
 
 			Validate package.json files
 
@@ -139,9 +145,7 @@ describe(runCli, () => {
 			  -r, --recommendations    display recommendations
 			  -q, --quiet              less output
 			  -h, --help               Show this help message
-			  -v, --version            Show the version number",
-			  ],
-			]
+			  -v, --version            Show the version number"
 		`);
 	});
 
