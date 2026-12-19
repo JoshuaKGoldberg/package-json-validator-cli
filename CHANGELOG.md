@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.0](https://github.com/JoshuaKGoldberg/package-json-validator-cli/compare/0.1.12...0.2.0) (2026-12-19)
+
+### Features
+
+- use parse-standard-args instead of yargs ([#304](https://github.com/JoshuaKGoldberg/package-json-validator-cli/issues/304)) ([500a9ea](https://github.com/JoshuaKGoldberg/package-json-validator-cli/commit/500a9eacd24a35db32a1338e3ce3e35676c1c3aa)), closes [#303](https://github.com/JoshuaKGoldberg/package-json-validator-cli/issues/303)
+
 ## [0.1.12](https://github.com/JoshuaKGoldberg/package-json-validator-cli/compare/0.1.11...0.1.12) (2026-11-25)
 
 ### Bug Fixes
