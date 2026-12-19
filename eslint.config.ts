@@ -35,7 +35,7 @@ export default defineConfig(
 		files: ["**/*.{js,ts}"],
 		languageOptions: {
 			parserOptions: {
-				projectService: { allowDefaultProject: ["*.config.*s", "dist/bin.js"] },
+				projectService: { allowDefaultProject: ["*.config.*s"] },
 			},
 		},
 		rules: {
