@@ -6,19 +6,8 @@ exports[`runCli > outputs the results and returns 1 when a --filename package.js
     "other.json is NOT valid",
   ],
   [
-    {
-      "errors": [
-        {
-          "field": "name",
-          "message": "Missing required field: name",
-        },
-        {
-          "field": "version",
-          "message": "the type should be a \`string\`, not \`number\`",
-        },
-      ],
-      "valid": false,
-    },
+    "- Missing required property: name
+- the type should be a \`string\`, not \`number\`",
   ],
 ]
 `;
@@ -29,19 +18,8 @@ exports[`runCli > outputs the results and returns 1 when the default package.jso
     "package.json is NOT valid",
   ],
   [
-    {
-      "errors": [
-        {
-          "field": "name",
-          "message": "Missing required field: name",
-        },
-        {
-          "field": "version",
-          "message": "the type should be a \`string\`, not \`number\`",
-        },
-      ],
-      "valid": false,
-    },
+    "- Missing required property: name
+- the type should be a \`string\`, not \`number\`",
   ],
 ]
 `;
@@ -49,9 +27,7 @@ exports[`runCli > outputs the results and returns 1 when the default package.jso
 exports[`runCli > returns 0 and logs results when the file is valid and --quiet is not provided 1`] = `
 [
   [
-    {
-      "valid": true,
-    },
+    "package.json is valid",
   ],
 ]
 `;

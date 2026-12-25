@@ -87,6 +87,22 @@ describe(runCli, () => {
 		expect(mockReadFile).toHaveBeenCalledWith("other.json");
 	});
 
+	it.each(["{", "[]"])(
+		"outputs an error and returns 1 when the file contains %j instead of a JSON object",
+		async (contents) => {
+			mockExistsSync.mockReturnValueOnce(true);
+			mockReadFile.mockReturnValue(contents);
+
+			const actual = await runCli([]);
+
+			expect(actual).toBe(1);
+			expect(mockError.mock.calls).toEqual([
+				["package.json is NOT valid"],
+				[expect.stringContaining("JSON")],
+			]);
+		},
+	);
+
 	it("returns 0 and logs results when the file is valid and --quiet is not provided", async () => {
 		const contents = JSON.stringify(contentsValid);
 
@@ -141,8 +157,6 @@ describe(runCli, () => {
 
 			Options:
 			  -f, --filename <string>  package.json file to validate (default: package.json)
-			  -w, --warnings           display warnings
-			  -r, --recommendations    display recommendations
 			  -q, --quiet              less output
 			  -h, --help               Show this help message
 			  -v, --version            Show the version number"
@@ -187,39 +201,19 @@ describe(runCli, () => {
 		expect(mockExistsSync).toHaveBeenCalledWith("other.json");
 	});
 
-	it.each([
-		[[], { valid: true }],
-		[["--warnings"], { valid: true, warnings: expect.any(Array) }],
-		[["-w"], { valid: true, warnings: expect.any(Array) }],
-		[["--warnings=true"], { valid: true, warnings: expect.any(Array) }],
-		[["--warnings", "--no-warnings"], { valid: true }],
-		[["--warnings=false"], { valid: true }],
-		[
-			["--recommendations"],
-			{ recommendations: expect.any(Array), valid: true },
-		],
-		[["-r"], { recommendations: expect.any(Array), valid: true }],
-		[["-r", "--no-recommendations"], { valid: true }],
-		[
-			["-wr"],
-			{
-				recommendations: expect.any(Array),
-				valid: true,
-				warnings: expect.any(Array),
-			},
-		],
-		[["-q", "--no-quiet"], { valid: true }],
-		[["--quiet=false"], { valid: true }],
-	])("logs results for %j", async (args, expected) => {
-		mockExistsSync.mockReturnValueOnce(true);
-		mockReadFile.mockReturnValue(JSON.stringify(contentsValid));
+	it.each([[[]], [["-q", "--no-quiet"]], [["--quiet=false"]]])(
+		"logs results for %j",
+		async (args) => {
+			mockExistsSync.mockReturnValueOnce(true);
+			mockReadFile.mockReturnValue(JSON.stringify(contentsValid));
 
-		const actual = await runCli(args);
+			const actual = await runCli(args);
 
-		expect(actual).toBe(0);
-		expect(mockError).not.toHaveBeenCalled();
-		expect(mockLog.mock.calls).toEqual([[expected]]);
-	});
+			expect(actual).toBe(0);
+			expect(mockError).not.toHaveBeenCalled();
+			expect(mockLog.mock.calls).toEqual([["package.json is valid"]]);
+		},
+	);
 
 	it.each([[["-q"]], [["--quiet=true"]]])(
 		"does not log results for %j",
@@ -258,7 +252,7 @@ describe(runCli, () => {
 			],
 		]);
 		expect(mockReadFile).toHaveBeenCalledWith("package.json");
-		expect(mockLog.mock.calls).toEqual([[{ valid: true }]]);
+		expect(mockLog.mock.calls).toEqual([["package.json is valid"]]);
 	});
 
 	it("outputs warnings along with errors when args are invalid", async () => {
@@ -276,7 +270,7 @@ describe(runCli, () => {
 	it.each([
 		[["--filename"], "--filename requires a value."],
 		[["--quiet=maybe"], '--quiet: Expected true or false, received "maybe".'],
-		[["--no-warnings=true"], "--no-warnings does not take a value."],
+		[["--no-quiet=true"], "--no-quiet does not take a value."],
 	])(
 		"outputs an error and returns 1 for invalid args %j",
 		async (args, message) => {

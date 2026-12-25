@@ -37,8 +37,6 @@ Validate package.json files
 
 Options:
   -f, --filename <string>  package.json file to validate (default: package.json)
-  -w, --warnings           display warnings
-  -r, --recommendations    display recommendations
   -q, --quiet              less output
   -h, --help               Show this help message
   -v, --version            Show the version number
