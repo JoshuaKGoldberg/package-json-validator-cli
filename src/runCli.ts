@@ -16,26 +16,16 @@ const packageJson = require("../package.json") as PackageJson;
 const settings = {
 	description: "Validate package.json files",
 	name: "package-json-validator-cli",
-	/* eslint-disable perfectionist/sort-objects -- keeps the previous help order */
 	options: z.object({
 		filename: z.string().default("package.json").meta({
 			description: "package.json file to validate",
 			short: "f",
-		}),
-		warnings: z.boolean().default(false).meta({
-			description: "display warnings",
-			short: "w",
-		}),
-		recommendations: z.boolean().default(false).meta({
-			description: "display recommendations",
-			short: "r",
 		}),
 		quiet: z.boolean().default(false).meta({
 			description: "less output",
 			short: "q",
 		}),
 	}),
-	/* eslint-enable perfectionist/sort-objects */
 	strict: "warn" as const,
 	version: packageJson.version,
 };
@@ -65,20 +55,26 @@ export async function runCli(args: string[]) {
 	}
 
 	const contents = (await fs.readFile(options.filename)).toString();
-	const results = validate(contents, {
-		recommendations: options.recommendations,
-		warnings: options.warnings,
-	});
+	const errorMessages = getErrorMessages(contents);
 
-	if (!results.valid) {
+	if (errorMessages.length) {
 		console.error(options.filename + " is NOT valid");
-		console.error(results);
+		console.error(errorMessages.map((message) => `- ${message}`).join("\n"));
 		return 1;
 	}
 
 	if (!options.quiet) {
-		console.log(results);
+		console.log(options.filename + " is valid");
 	}
 
 	return 0;
+}
+
+function getErrorMessages(contents: string) {
+	try {
+		return validate(contents).errorMessages;
+	} catch (error) {
+		// validate throws an error if the contents aren't a JSON object
+		return [(error as Error).message];
+	}
 }
