@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.1](https://github.com/JoshuaKGoldberg/package-json-validator-cli/compare/0.2.0...0.2.1) (2026-12-25)
+
+### Bug Fixes
+
+- **deps:** update dependency parse-standard-args to ^0.7.0 ([#363](https://github.com/JoshuaKGoldberg/package-json-validator-cli/issues/363)) ([eca7144](https://github.com/JoshuaKGoldberg/package-json-validator-cli/commit/eca7144aa649b1e8aa9ced3c4991ef6cdfa6c8d0))
+
 ## [0.2.0](https://github.com/JoshuaKGoldberg/package-json-validator-cli/compare/0.1.12...0.2.0) (2026-12-19)
 
 ### Features
