@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.0](https://github.com/JoshuaKGoldberg/package-json-validator-cli/compare/0.2.1...0.3.0) (2026-12-25)
+
+### Features
+
+- raise the minimum Node.js version to 22.22.2 ([#366](https://github.com/JoshuaKGoldberg/package-json-validator-cli/issues/366)) ([d3736ae](https://github.com/JoshuaKGoldberg/package-json-validator-cli/commit/d3736ae12f542260cd2f1849a89ff8896403261d)), closes [#365](https://github.com/JoshuaKGoldberg/package-json-validator-cli/issues/365), references [#315](https://github.com/JoshuaKGoldberg/package-json-validator-cli/issues/315)
+
 ## [0.2.1](https://github.com/JoshuaKGoldberg/package-json-validator-cli/compare/0.2.0...0.2.1) (2026-12-25)
 
 ### Bug Fixes
