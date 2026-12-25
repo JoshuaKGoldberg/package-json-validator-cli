@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.1](https://github.com/JoshuaKGoldberg/package-json-validator-cli/compare/0.3.0...0.3.1) (2026-12-25)
+
+### Bug Fixes
+
+- **deps:** update dependency package-json-validator to v2 ([#315](https://github.com/JoshuaKGoldberg/package-json-validator-cli/issues/315)) ([25ed374](https://github.com/JoshuaKGoldberg/package-json-validator-cli/commit/25ed37498397e2a64330edcc5cc893a5b3e4d3d6))
+
 ## [0.3.0](https://github.com/JoshuaKGoldberg/package-json-validator-cli/compare/0.2.1...0.3.0) (2026-12-25)
 
 ### Features
